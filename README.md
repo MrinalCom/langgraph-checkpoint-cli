@@ -2,7 +2,7 @@
 
 A terminal CLI for browsing [LangGraph](https://github.com/langchain-ai/langgraph) checkpoints — list threads, walk state history, inspect and diff checkpoints. No code required.
 
-![langgraph-checkpoint-cli demo: listing threads, viewing checkpoint history for a thread, showing a checkpoint's state, and diffing the last step](https://raw.githubusercontent.com/MrinalCom/langgraph-checkpoint-cli/main/demo.gif)
+![langgraph-checkpoint-cli demo: listing threads, showing a checkpoint's state, and diffing the last step](https://raw.githubusercontent.com/MrinalCom/langgraph-checkpoint-cli/main/demo.gif)
 
 ## Why
 
@@ -65,6 +65,16 @@ langgraph-checkpoint diff thread-1 --from <id> --to <id>  # any two checkpoints
 1f199aae-0e23-6660-8003-3e7fefc1c2a2 → 1f199aae-0e23-6f0c-8004-ecda2f39382b
   - branch:to:increment
   ~ count 5 → 6
+```
+
+### Try it without your own database
+
+```bash
+git clone https://github.com/MrinalCom/langgraph-checkpoint-cli
+cd langgraph-checkpoint-cli
+uv sync --extra sqlite --group dev
+uv run python examples/seed_demo.py
+uv run langgraph-checkpoint threads --db examples/demo.db
 ```
 
 ## Python API
